@@ -1,2 +1,2 @@
 python-dotenv==0.21.0
-websockets
+websockets==10.4

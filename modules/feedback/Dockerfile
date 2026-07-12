@@ -5,6 +5,7 @@ COPY requirements.txt requirements.txt
 RUN pip install -r requirements.txt
 RUN apt-get update -yqq && apt-get install -yqq \
     libgraphviz-dev
-RUN pip install --upgrade websockets
+#prevents overriding pinned websocket version in requirements.txt
+#RUN pip install --upgrade websockets
 COPY . .
 ENTRYPOINT ["python", "connector.py"]

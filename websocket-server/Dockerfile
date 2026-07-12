@@ -3,7 +3,8 @@ FROM python:3.10
 WORKDIR /app
 COPY requirements.txt requirements.txt
 RUN pip install -r requirements.txt
-RUN pip install --upgrade websockets
+#prevents overriding pinned websocket version in requirements.txt
+#RUN pip install --upgrade websockets
 COPY . .
 RUN apt-get update -yqq && apt-get install -yqq \
     libgraphviz-dev
